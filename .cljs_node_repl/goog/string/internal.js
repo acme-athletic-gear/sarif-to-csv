@@ -1,3 +1,4 @@
+
 /*TRANSPILED*/goog.provide("goog.string.internal");
 goog.string.internal.startsWith = function(str, prefix) {
   return str.lastIndexOf(prefix, 0) == 0;
@@ -39,42 +40,10 @@ goog.string.internal.caseInsensitiveCompare = function(str1, str2) {
 goog.string.internal.newLineToBr = function(str, opt_xml) {
   return str.replace(/(\r\n|\r|\n)/g, opt_xml ? "\x3cbr /\x3e" : "\x3cbr\x3e");
 };
+import sanitizeHtml from 'sanitize-html';
 goog.string.internal.htmlEscape = function(str, opt_isLikelyToContainHtmlChars) {
-  if (opt_isLikelyToContainHtmlChars) {
-    str = str.replace(goog.string.internal.AMP_RE_, "\x26amp;").replace(goog.string.internal.LT_RE_, "\x26lt;").replace(goog.string.internal.GT_RE_, "\x26gt;").replace(goog.string.internal.QUOT_RE_, "\x26quot;").replace(goog.string.internal.SINGLE_QUOTE_RE_, "\x26#39;").replace(goog.string.internal.NULL_RE_, "\x26#0;");
-    return str;
-  } else {
-    if (!goog.string.internal.ALL_RE_.test(str)) {
-      return str;
-    }
-    if (str.indexOf("\x26") != -1) {
-      str = str.replace(goog.string.internal.AMP_RE_, "\x26amp;");
-    }
-    if (str.indexOf("\x3c") != -1) {
-      str = str.replace(goog.string.internal.LT_RE_, "\x26lt;");
-    }
-    if (str.indexOf("\x3e") != -1) {
-      str = str.replace(goog.string.internal.GT_RE_, "\x26gt;");
-    }
-    if (str.indexOf('"') != -1) {
-      str = str.replace(goog.string.internal.QUOT_RE_, "\x26quot;");
-    }
-    if (str.indexOf("'") != -1) {
-      str = str.replace(goog.string.internal.SINGLE_QUOTE_RE_, "\x26#39;");
-    }
-    if (str.indexOf("\x00") != -1) {
-      str = str.replace(goog.string.internal.NULL_RE_, "\x26#0;");
-    }
-    return str;
-  }
+  return sanitizeHtml(str);
 };
-goog.string.internal.AMP_RE_ = /&/g;
-goog.string.internal.LT_RE_ = /</g;
-goog.string.internal.GT_RE_ = />/g;
-goog.string.internal.QUOT_RE_ = /"/g;
-goog.string.internal.SINGLE_QUOTE_RE_ = /'/g;
-goog.string.internal.NULL_RE_ = /\x00/g;
-goog.string.internal.ALL_RE_ = /[\x00&<>"']/;
 goog.string.internal.whitespaceEscape = function(str, opt_xml) {
   return goog.string.internal.newLineToBr(str.replace(/  /g, " \x26#160;"), opt_xml);
 };
